@@ -1,0 +1,16 @@
+[Unit]
+Description=LED internet status indicator (green blink = online, red = offline)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=BLINK_MS=500
+Environment=OFFLINE_STEADY=0
+ExecStart=/usr/local/sbin/led-inet.sh
+Restart=always
+RestartSec=3
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

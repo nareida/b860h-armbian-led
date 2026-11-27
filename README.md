@@ -90,3 +90,15 @@ Notes: disabling the WAN silently (`ip link set eth0 down`) is a bad test over a
 cloudflared SSH tunnel — use the ICMP drop. Recovery of the *default trigger*
 (hijau default-on, merah heartbeat, set in the DTB) happens at boot before the
 service starts, so a failed daemon never leaves both LEDs dark.
+
+## Provenance of the box this was taken from
+
+- Base flashable image (on the phone, not in git): `Armbian_noble_6.12.35_b860h_wifi_ubootext.img`
+  (3.2 GB raw) — sha256 `1a37cf0c9e55de30904f2781e0e038f55c21acf7e0228acd6b6793e6156ff2fd`
+- Live box after the fix: `Linux aml-s9xx-box 6.12.35-current-meson64 aarch64`,
+  `/etc/armbian-release` → `BOARD=aml-s9xx-box`, `BOARDFAMILY=meson-gxl`, `IMAGE_TYPE=stable`
+- Boot chain: `u-boot.ext` on `mmc 1` (FAT, `mmcblk0p1`) → `extlinux/extlinux.conf` →
+  `fdt /dtb/amlogic/meson-gxl-s905x-b860h-leds.dtb` (this repo)
+- Whole `/boot` partition snapshot of that working state (141 MB gz, kept on the box,
+  deliberately not committed): sha256 `a9d45138a573575c7e5bd3d6e893ea89f36430fdcf9c02456af47d31500de4fe`
+- No `armbianEnv.txt` / `uEnv.txt` on this install — `extlinux.conf` is the only boot config.
